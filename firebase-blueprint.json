@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "Result": {
+      "title": "Quiz Result",
+      "description": "Record of a student's quiz attempt and score",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Student's full name" },
+        "grade": { "type": "string", "description": "Grade level (3, 4, or 5)" },
+        "className": { "type": "string", "description": "Class name" },
+        "school": { "type": "string", "description": "School name" },
+        "subject": { "type": "string", "description": "Subject (Tin học or Công nghệ)" },
+        "score": { "type": "number", "description": "Number of correct answers" },
+        "total": { "type": "number", "description": "Total number of questions" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the quiz was completed" }
+      },
+      "required": ["name", "grade", "className", "school", "subject", "score", "total", "timestamp"]
+    }
+  },
+  "firestore": {
+    "results": {
+      "schema": "Result",
+      "description": "Public collection of quiz results for ranking"
+    }
+  }
+}
