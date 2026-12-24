@@ -70,14 +70,14 @@ export default function Leaderboard({
     const normalizedSearch = searchQuery.trim().toLowerCase();
 
     const filtered = results.filter((item) => {
-      if (item.school !== SCHOOL_NAME) return false;
+      if ((item.school || '').trim() !== SCHOOL_NAME) return false;
       if (gradeFilter !== 'ALL' && String(item.grade) !== gradeFilter) return false;
-      if (classFilter !== 'ALL' && item.className !== classFilter) return false;
+      if (classFilter !== 'ALL' && (item.className || '').trim() !== classFilter) return false;
       if (subjectFilter !== 'ALL' && item.subject !== subjectFilter) return false;
       if (
         normalizedSearch &&
-        !item.name.toLowerCase().includes(normalizedSearch) &&
-        !item.className.toLowerCase().includes(normalizedSearch)
+        !(item.name || '').toLowerCase().includes(normalizedSearch) &&
+        !(item.className || '').toLowerCase().includes(normalizedSearch)
       ) {
         return false;
       }

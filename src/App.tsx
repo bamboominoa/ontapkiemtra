@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
 import {
@@ -30,13 +30,13 @@ import {
   addDoc,
   getDocs,
   query,
-  where,
   limit,
   handleFirestoreError,
+  formatFirestoreErrorMessage,
   OperationType,
 } from './lib/firebase';
 import QuizView from './components/QuizView';
-import ResultView from './components/ResultView';
+import ResultView, { SaveStatus } from './components/ResultView';
 import Leaderboard, { QuizResultRecord } from './components/Leaderboard';
 
 type AppStage =
@@ -82,29 +82,57 @@ export default function App() {
   const [allResults, setAllResults] = useState<QuizResultRecord[]>([]);
   const [loadingResults, setLoadingResults] = useState(false);
   const [resultsError, setResultsError] = useState<string | null>(null);
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
   const [saveError, setSaveError] = useState<string | null>(null);
+  const pendingSaveRef = useRef<Promise<void> | null>(null);
+  const lastPayloadRef = useRef<Omit<QuizResultRecord, 'id'> | null>(null);
+  const localSavedRecordsRef = useRef<QuizResultRecord[]>([]);
 
   const fetchResults = async () => {
     const path = 'results';
     setLoadingResults(true);
     setResultsError(null);
     try {
+      if (pendingSaveRef.current) {
+        await pendingSaveRef.current;
+      }
+
       const resultsRef = collection(db, path);
-      const q = query(
-        resultsRef,
-        where('school', '==', SCHOOL_NAME),
-        limit(500)
-      );
+      // Bounded index-free query avoids Enterprise Edition missing-index FAILED_PRECONDITION errors
+      const q = query(resultsRef, limit(500));
 
       const querySnapshot = await getDocs(q);
-      const data = querySnapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-      })) as QuizResultRecord[];
+      const fetched = querySnapshot.docs.map((snap) => {
+        const raw = snap.data() as Partial<QuizResultRecord>;
+        return {
+          id: snap.id,
+          name: String(raw.name ?? ''),
+          grade: String(raw.grade ?? ''),
+          className: String(raw.className ?? ''),
+          school: String(raw.school ?? ''),
+          subject: (raw.subject === 'Công nghệ' ? 'Công nghệ' : 'Tin học') as Subject,
+          score: Number(raw.score ?? 0),
+          total: Number(raw.total ?? 0),
+          timestamp: String(raw.timestamp ?? ''),
+        };
+      });
 
-      setAllResults(data);
+      const mergedMap = new Map<string, QuizResultRecord>();
+      for (const item of fetched) {
+        mergedMap.set(item.id, item);
+      }
+      for (const localItem of localSavedRecordsRef.current) {
+        if (!mergedMap.has(localItem.id)) {
+          mergedMap.set(localItem.id, localItem);
+        }
+      }
+
+      const merged = Array.from(mergedMap.values()).filter(
+        (item) => item.school.trim() === SCHOOL_NAME
+      );
+      setAllResults(merged);
     } catch (error) {
-      setResultsError('Vui lòng kiểm tra kết nối mạng và thử tải lại.');
+      setResultsError(formatFirestoreErrorMessage(error));
       try {
         handleFirestoreError(error, OperationType.LIST, path);
       } catch {
@@ -115,30 +143,58 @@ export default function App() {
     }
   };
 
-  const submitResult = async (score: number, total: number, subject: Subject) => {
+  const persistResultPayload = async (payload: Omit<QuizResultRecord, 'id'>) => {
     const path = 'results';
+    setSaveStatus('saving');
     setSaveError(null);
-    try {
-      const payload = {
-        name: userInfo.name.trim().slice(0, 100),
-        grade: String(userInfo.grade).slice(0, 10),
-        className: userInfo.className.trim().slice(0, 50),
-        school: SCHOOL_NAME,
-        subject,
-        score,
-        total,
-        timestamp: new Date().toISOString(),
-      };
-      const docRef = await addDoc(collection(db, path), payload);
-      setAllResults((prev) => [{ id: docRef.id, ...payload }, ...prev]);
-    } catch (error) {
-      setSaveError('Không thể kết nối máy chủ');
+    const task = (async () => {
       try {
-        handleFirestoreError(error, OperationType.WRITE, path);
-      } catch {
-        // Logged by handleFirestoreError; keep result screen visible
+        const docRef = await addDoc(collection(db, path), payload);
+        const savedRecord: QuizResultRecord = { id: docRef.id, ...payload };
+        localSavedRecordsRef.current = [savedRecord, ...localSavedRecordsRef.current];
+        setAllResults((prev) => {
+          if (prev.some((r) => r.id === savedRecord.id)) return prev;
+          return [savedRecord, ...prev];
+        });
+        setSaveStatus('saved');
+      } catch (error) {
+        setSaveStatus('error');
+        setSaveError(formatFirestoreErrorMessage(error));
+        try {
+          handleFirestoreError(error, OperationType.WRITE, path);
+        } catch {
+          // Logged by handleFirestoreError; keep result screen visible
+        }
+      } finally {
+        pendingSaveRef.current = null;
       }
-    }
+    })();
+
+    pendingSaveRef.current = task;
+    await task;
+  };
+
+  const submitResult = (score: number, total: number, subject: Subject) => {
+    const safeTotal = Math.max(1, Number(total) || 1);
+    const safeScore = Math.max(0, Number(score) || 0);
+    const payload: Omit<QuizResultRecord, 'id'> = {
+      name: (userInfo.name.trim() || 'Học sinh').slice(0, 100),
+      grade: String(userInfo.grade).slice(0, 10),
+      className: userInfo.className.trim().slice(0, 50),
+      school: SCHOOL_NAME,
+      subject,
+      score: safeScore,
+      total: safeTotal,
+      timestamp: new Date().toISOString(),
+    };
+    lastPayloadRef.current = payload;
+    void persistResultPayload(payload);
+  };
+
+  const handleRetrySave = () => {
+    if (!lastPayloadRef.current || saveStatus === 'saving') return;
+    playSound('click');
+    void persistResultPayload(lastPayloadRef.current);
   };
 
   const triggerConfetti = () => {
@@ -208,6 +264,7 @@ export default function App() {
     if (questions.length === 0) return;
 
     playSound('click');
+    setSaveStatus('idle');
     setSaveError(null);
     setQuizState({
       currentQuestionIndex: 0,
@@ -254,6 +311,7 @@ export default function App() {
     playSound('click');
     setUserInfo({ name: '', grade: '', className: '', school: SCHOOL_NAME });
     setQuizState({ currentQuestionIndex: 0, answers: {}, selectedSubject: null, questions: [] });
+    setSaveStatus('idle');
     setSaveError(null);
     setStage('STEP_1_NAME');
   };
@@ -261,6 +319,7 @@ export default function App() {
   const selectAnotherSubject = () => {
     playSound('click');
     setQuizState({ currentQuestionIndex: 0, answers: {}, selectedSubject: null, questions: [] });
+    setSaveStatus('idle');
     setSaveError(null);
     setStage('SUBJECT_SELECTION');
   };
@@ -268,9 +327,12 @@ export default function App() {
   const getSubjectDescription = (subject: Subject, grade: Grade | '') => {
     if (subject === 'Tin học') {
       if (grade === '4') {
-        return 'Phần cứng, gõ phím đúng cách, kiểu gõ Telex, thông tin trên Web, tìm kiếm, phần mềm bản quyền và trình chiếu.';
+        return 'Phần cứng và phần mềm, gõ bàn phím đúng cách, thông tin trên trang web, tìm kiếm trên Internet, tệp và thư mục, sử dụng phần mềm khi được phép (Bài 1–6).';
       }
-      return 'Đề cương ôn tập Học kỳ I môn Tin học đang được cập nhật.';
+      if (grade === '5') {
+        return 'Ứng dụng máy tính, công cụ tìm kiếm tệp/thư mục, bản quyền thông tin, soạn thảo văn bản, đồ họa Paint và tương tác trực tuyến.';
+      }
+      return 'Thông tin và quyết định, xử lí thông tin, máy tính và em, làm việc với máy tính, bàn phím, Internet và sắp xếp để dễ tìm (Bài 1–7).';
     }
     return 'Đề cương ôn tập Học kỳ I môn Công nghệ đang được cập nhật.';
   };
@@ -545,7 +607,7 @@ export default function App() {
                   <strong>{SCHOOL_YEAR}</strong>.
                 </p>
                 <p>
-                  Trong lúc làm bài, hệ thống chỉ <strong>ghi nhận đáp án</strong> và chưa báo đúng/sai ngay. Em có thể đổi lại lựa chọn bất kỳ câu nào trước khi bấm <strong>Nộp bài</strong> để xem điểm và giải thích chi tiết.
+                  Trong lúc làm bài, hệ thống chỉ <strong>ghi nhận đáp án</strong> và chưa báo đúng/sai ngay. Em cần làm đủ tất cả câu hỏi thì nút <strong>Nộp bài</strong> mới xuất hiện. Sau khi nộp sẽ hiển thị điểm và thống kê câu đúng, câu sai, câu chưa làm.
                 </p>
               </div>
 
@@ -706,9 +768,12 @@ export default function App() {
               subject={quizState.selectedSubject}
               questions={currentQuestions}
               answers={quizState.answers}
+              saveStatus={saveStatus}
               saveError={saveError}
+              onRetrySave={handleRetrySave}
               onRetry={() => {
                 playSound('click');
+                setSaveStatus('idle');
                 setSaveError(null);
                 const bank =
                   userInfo.grade && quizState.selectedSubject

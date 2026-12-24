@@ -45,15 +45,24 @@ export default function QuizView({
   const unansweredIndexes = questions
     .map((_, idx) => idx)
     .filter((idx) => answers[idx] === undefined);
+  const isAllAnswered = totalQuestions > 0 && unansweredIndexes.length === 0;
   const progressPercent = totalQuestions > 0 ? Math.round((answeredCount / totalQuestions) * 100) : 0;
   const isTinHoc = subject === 'Tin học';
 
+  const handleJumpToNextUnanswered = () => {
+    if (unansweredIndexes.length === 0) return;
+    const nextAfterCurrent = unansweredIndexes.find((idx) => idx > currentQuestionIndex);
+    onChangeQuestion(nextAfterCurrent !== undefined ? nextAfterCurrent : unansweredIndexes[0]);
+  };
+
   const handleRequestSubmit = () => {
+    if (!isAllAnswered) return;
     playSound('click');
     setConfirmSubmitOpen(true);
   };
 
   const handleConfirmSubmit = () => {
+    if (!isAllAnswered) return;
     setConfirmSubmitOpen(false);
     onSubmitQuiz();
   };
@@ -163,6 +172,16 @@ export default function QuizView({
             <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 leading-snug">
               {currentQuestion.text}
             </h2>
+            {currentQuestion.image && (
+              <div className="mt-4 inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white p-3 max-w-full">
+                <img
+                  src={currentQuestion.image.src}
+                  alt={currentQuestion.image.alt}
+                  referrerPolicy="no-referrer"
+                  className="max-h-48 w-auto object-contain rounded"
+                />
+              </div>
+            )}
           </div>
 
           {/* Options — Neutral Selection Recording Only */}
@@ -209,7 +228,7 @@ export default function QuizView({
                           />
                         </div>
                         <span className="text-sm font-medium text-slate-600">
-                          Phần mềm {optionLetter}
+                          Lựa chọn {optionLetter}
                         </span>
                       </div>
                     ) : (
@@ -233,7 +252,8 @@ export default function QuizView({
           </div>
 
           <p className="mt-5 text-xs text-slate-500">
-            Lưu ý: Đáp án chỉ được ghi nhận, chưa chấm đúng/sai. Em có thể đổi lựa chọn bất cứ lúc nào trước khi bấm Nộp bài.
+            Lưu ý: Đáp án chỉ được ghi nhận, chưa chấm đúng/sai. Em cần hoàn thành đủ{' '}
+            <strong className="tabular-nums">{totalQuestions}/{totalQuestions}</strong> câu hỏi thì nút <strong>Nộp bài</strong> mới xuất hiện.
           </p>
         </div>
 
@@ -261,18 +281,29 @@ export default function QuizView({
               </button>
             )}
 
-            <button
-              type="button"
-              onClick={handleRequestSubmit}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white text-sm font-bold transition-colors cursor-pointer whitespace-nowrap shadow-sm ${
-                isTinHoc
-                  ? 'bg-blue-600 hover:bg-blue-700'
-                  : 'bg-orange-600 hover:bg-orange-700'
-              }`}
-            >
-              <Send className="w-4 h-4" />
-              Nộp bài
-            </button>
+            {isAllAnswered ? (
+              <button
+                type="button"
+                onClick={handleRequestSubmit}
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white text-sm font-bold transition-colors cursor-pointer whitespace-nowrap shadow-sm ${
+                  isTinHoc
+                    ? 'bg-blue-600 hover:bg-blue-700'
+                    : 'bg-orange-600 hover:bg-orange-700'
+                }`}
+              >
+                <Send className="w-4 h-4" />
+                Nộp bài
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleJumpToNextUnanswered}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap tabular-nums"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                Còn {unansweredIndexes.length} câu chưa làm
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -316,34 +347,10 @@ export default function QuizView({
                 </button>
               </div>
 
-              {unansweredIndexes.length > 0 ? (
-                <div className="mb-6">
-                  <p className="text-sm text-slate-700 leading-relaxed mb-3">
-                    Em đã chọn đáp án cho <strong className="tabular-nums">{answeredCount}/{totalQuestions}</strong> câu.
-                    Còn <strong className="text-amber-700 tabular-nums">{unansweredIndexes.length}</strong> câu chưa trả lời:
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1 custom-scrollbar">
-                    {unansweredIndexes.map((idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => {
-                          setConfirmSubmitOpen(false);
-                          onChangeQuestion(idx);
-                        }}
-                        className="px-2.5 py-1 rounded-md border border-amber-200 bg-amber-50 text-amber-800 text-xs font-semibold tabular-nums hover:bg-amber-100 cursor-pointer"
-                      >
-                        Câu {idx + 1}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <p className="text-sm text-slate-700 leading-relaxed mb-6">
-                  Em đã hoàn thành tất cả <strong className="tabular-nums">{totalQuestions}/{totalQuestions}</strong> câu hỏi.
-                  Sau khi nộp bài, hệ thống sẽ chấm điểm và hiển thị giải thích chi tiết.
-                </p>
-              )}
+              <p className="text-sm text-slate-700 leading-relaxed mb-6">
+                Em đã hoàn thành tất cả <strong className="tabular-nums">{totalQuestions}/{totalQuestions}</strong> câu hỏi.
+                Sau khi nộp bài, hệ thống sẽ chấm điểm và hiển thị trạng thái câu đúng, câu sai và câu chưa làm.
+              </p>
 
               <div className="flex items-center justify-end gap-2.5">
                 <button
@@ -360,7 +367,7 @@ export default function QuizView({
                     isTinHoc ? 'bg-blue-600 hover:bg-blue-700' : 'bg-orange-600 hover:bg-orange-700'
                   }`}
                 >
-                  {unansweredIndexes.length > 0 ? 'Vẫn nộp bài' : 'Nộp bài ngay'}
+                  Nộp bài ngay
                 </button>
               </div>
             </motion.div>

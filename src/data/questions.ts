@@ -7,9 +7,15 @@ export interface QuestionOptionImage {
   label?: string;
 }
 
+export interface QuestionImage {
+  src: string;
+  alt: string;
+}
+
 export interface Question {
   id: string;
   text: string;
+  image?: QuestionImage;
   options: string[];
   optionImages?: QuestionOptionImage[];
   correctAnswerIndex: number;
