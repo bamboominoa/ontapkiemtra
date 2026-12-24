@@ -334,6 +334,15 @@ export default function App() {
       }
       return 'Thông tin và quyết định, xử lí thông tin, máy tính và em, làm việc với máy tính, bàn phím, Internet và sắp xếp để dễ tìm (Bài 1–7).';
     }
+    if (subject === 'Công nghệ' && grade === '3') {
+      return 'Tự nhiên và công nghệ, sử dụng đèn học, quạt điện, máy thu thanh, máy thu hình và an toàn với môi trường công nghệ trong gia đình (Bài 1–6).';
+    }
+    if (subject === 'Công nghệ' && grade === '4') {
+      return 'Lợi ích và các loại hoa, cây cảnh phổ biến; vật liệu, dụng cụ; gieo hạt, trồng và chăm sóc hoa, cây cảnh trong chậu (Bài 1–6 tiết 1).';
+    }
+    if (subject === 'Công nghệ' && grade === '5') {
+      return 'Vai trò của công nghệ, nhà sáng chế, tìm hiểu thiết kế, thiết kế sản phẩm và sử dụng điện thoại (Bài 1–5).';
+    }
     return 'Đề cương ôn tập Học kỳ I môn Công nghệ đang được cập nhật.';
   };
 

@@ -810,5 +810,788 @@ export const grade3TinHoc: Question[] = [
   },
 ];
 
-export const grade3CongNghe: Question[] = [];
+export const grade3CongNghe: Question[] = [
+  // === 9 CÂU HỎI ĐỀ THI CHÍNH THỨC (TỪ ẢNH ĐÍNH KÈM: CÂU 1–7 VÀ CÂU 8a, 8b) ===
+  {
+    id: 'cn3_hk1_1',
+    text: 'Những sản phẩm công nghệ trong gia đình thường dùng để phục vụ các nhu cầu gì của con người?',
+    options: [
+      'Nhu cầu ăn, mặc.',
+      'Nhu cầu nghỉ ngơi, học tập và giải trí.',
+      'Nhu cầu ăn, mặc, nghỉ ngơi, học tập và giải trí.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Theo SGK Công nghệ 3 (Bài 1), những sản phẩm công nghệ trong gia đình thường được dùng để phục vụ các nhu cầu ăn, mặc, nghỉ ngơi, học tập và giải trí của con người.',
+  },
+  {
+    id: 'cn3_hk1_2',
+    text: 'Chọn câu SAI về “Tác dụng của máy thu hình là:”',
+    options: [
+      'Sản xuất các chương trình truyền hình.',
+      'Xem các chương trình truyền hình.',
+      'Thu tín hiệu truyền hình.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Đài truyền hình mới là nơi sản xuất các chương trình truyền hình. Máy thu hình (ti vi) chỉ có tác dụng thu tín hiệu truyền hình và phát để người xem thưởng thức.',
+  },
+  {
+    id: 'cn3_hk1_3',
+    text: 'Bộ phận nào sau đây của đèn học có tác dụng phát ra ánh sáng?',
+    options: [
+      'Bóng đèn.',
+      'Thân đèn.',
+      'Đế đèn.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Bóng đèn là bộ phận phát ra ánh sáng; thân đèn giúp điều chỉnh hướng chiếu sáng; đế đèn giữ cho đèn đứng vững.',
+  },
+  {
+    id: 'cn3_hk1_4',
+    text: 'Đối tượng nào dưới đây là đối tượng tự nhiên?',
+    options: [
+      'Mây, gió, nước, lửa.',
+      'Quạt gió, bếp ga, tủ lạnh.',
+      'Bút, sách, thước.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Mây, gió, nước, lửa có sẵn trong tự nhiên nên là đối tượng tự nhiên; còn quạt gió, bếp ga, tủ lạnh, bút, sách, thước là do con người làm ra.',
+  },
+  {
+    id: 'cn3_hk1_5',
+    text: 'Máy thu thanh còn gọi là gì?',
+    options: [
+      'Ti-vi.',
+      'Ka-ra-o-ke.',
+      'Ra-đi-ô.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Máy thu thanh còn được gọi là ra-đi-ô, dùng để nghe các chương trình phát thanh.',
+  },
+  {
+    id: 'cn3_hk1_6',
+    text: 'Nếu sử dụng sản phẩm công nghệ không đúng cách có thể xảy ra điều gì?',
+    options: [
+      'Gây nguy hiểm cho con người.',
+      'Gây tử vong.',
+      'Gây hại cho sản phẩm và ảnh hưởng đến sức khỏe, tính mạng của con người.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Theo ghi nhớ Bài 6, sử dụng sản phẩm công nghệ không đúng cách có thể gây hại cho sản phẩm và ảnh hưởng đến sức khỏe, tính mạng của con người.',
+  },
+  {
+    id: 'cn3_hk1_7',
+    text: 'Máy thu thanh có thể giúp em làm gì?',
+    options: [
+      'Nghe ca nhạc, giải trí.',
+      'Làm mát căn phòng.',
+      'Xem các hình ảnh đẹp.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Máy thu thanh (ra-đi-ô) giúp nghe các chương trình phát thanh như tin tức, ca nhạc, thông tin giải trí và giáo dục.',
+  },
+  {
+    id: 'cn3_hk1_8',
+    text: 'Chọn Đúng hoặc Sai cho ý sau: “Nên để đèn học chiếu thẳng vào mắt thì mới đủ ánh sáng.”',
+    options: [
+      'Đúng.',
+      'Sai.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Sai. Để ánh sáng đèn học chiếu trực tiếp vào mắt là mất an toàn và dễ gây mỏi, hại mắt.',
+  },
+  {
+    id: 'cn3_hk1_9',
+    text: 'Chọn Đúng hoặc Sai cho ý sau: “Khi học trong phòng tối, cần một bóng đèn rất nhỏ là đủ sáng.”',
+    options: [
+      'Đúng.',
+      'Sai.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Sai. Khi học trong phòng tối cần đèn học có độ sáng phù hợp và chiếu đúng hướng vào sách vở để bảo vệ mắt; bóng đèn quá nhỏ không đủ ánh sáng.',
+  },
+
+  // === BÀI 1: TỰ NHIÊN VÀ CÔNG NGHỆ (8 CÂU) ===
+  {
+    id: 'cn3_hk1_10',
+    text: 'Sản phẩm công nghệ là những sản phẩm như thế nào?',
+    options: [
+      'Có sẵn trong rừng sâu và ngoài đại dương.',
+      'Do con người làm ra để phục vụ cuộc sống.',
+      'Chỉ tồn tại ở trên bầu trời.',
+      'Không bao giờ được sử dụng trong gia đình.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Sản phẩm công nghệ là sản phẩm do con người làm ra để phục vụ cuộc sống hằng ngày.',
+  },
+  {
+    id: 'cn3_hk1_11',
+    text: 'Trong các đối tượng sau, đối tượng nào là ĐỐI TƯỢNG TỰ NHIÊN?',
+    options: [
+      'Cái nón lá.',
+      'Đèn học.',
+      'Hòn núi đá giữa biển.',
+      'Quạt điện.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Hòn núi đá có sẵn trong tự nhiên nên là đối tượng tự nhiên; nón lá, đèn học và quạt điện là sản phẩm công nghệ do con người làm ra.',
+  },
+  {
+    id: 'cn3_hk1_12',
+    text: 'Tủ lạnh trong gia đình thường dùng để làm gì?',
+    options: [
+      'Chiếu sáng căn phòng.',
+      'Làm mát căn phòng.',
+      'Chiếu những bộ phim hay.',
+      'Cất giữ và bảo quản thức ăn.',
+    ],
+    correctAnswerIndex: 3,
+    explanation:
+      'Tủ lạnh là sản phẩm công nghệ giúp cất giữ và bảo quản thức ăn tươi lâu hơn.',
+  },
+  {
+    id: 'cn3_hk1_13',
+    text: 'Sản phẩm công nghệ nào dưới đây có tác dụng chiếu sáng căn phòng?',
+    options: [
+      'Bóng đèn điện.',
+      'Quạt điện.',
+      'Máy thu thanh.',
+      'Tủ lạnh.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Bóng đèn điện dùng để chiếu sáng căn phòng khi trời tối hoặc thiếu ánh sáng.',
+  },
+  {
+    id: 'cn3_hk1_14',
+    text: 'Dãy nào dưới đây CHỈ gồm các sản phẩm công nghệ?',
+    options: [
+      'Cây xanh, hòn đá, con cá.',
+      'Ti vi, quạt điện, nón lá, đèn học.',
+      'Mặt Trời, mặt trăng, đám mây.',
+      'Nước suối, đất cát, bông hoa.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Ti vi, quạt điện, nón lá và đèn học đều do con người làm ra để phục vụ cuộc sống nên là sản phẩm công nghệ.',
+  },
+  {
+    id: 'cn3_hk1_15',
+    text: 'Hành động nào sau đây có thể làm hỏng sản phẩm công nghệ trong gia đình?',
+    options: [
+      'Lau chùi quạt điện sạch sẽ bằng khăn khô mềm.',
+      'Tắt ti vi khi không xem nữa.',
+      'Đá bóng ngay trong phòng khách gần ti vi và quạt điện.',
+      'Đặt đèn học ngay ngắn trên bàn học.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Chơi đá bóng trong nhà (Hình 3, Bài 1) dễ làm quả bóng va vào gây vỡ màn hình ti vi, gãy cánh quạt hoặc hỏng đồ dùng.',
+  },
+  {
+    id: 'cn3_hk1_16',
+    text: 'So sánh bóng đèn điện và Mặt Trời, điểm giống nhau của chúng là gì?',
+    options: [
+      'Đều do con người tạo ra.',
+      'Đều có sẵn trong tự nhiên.',
+      'Đều cần cắm vào ổ điện.',
+      'Đều phát ra ánh sáng để chiếu sáng.',
+    ],
+    correctAnswerIndex: 3,
+    explanation:
+      'Mặt Trời là đối tượng tự nhiên còn bóng đèn là sản phẩm công nghệ; điểm giống nhau là cả hai đều chiếu sáng.',
+  },
+  {
+    id: 'cn3_hk1_17',
+    text: 'Việc nào dưới đây giúp giữ gìn quạt điện trong gia đình luôn bền đẹp?',
+    options: [
+      'Cùng người lớn vệ sinh, lau bụi quạt định kì đúng cách.',
+      'Vứt quạt thật mạnh xuống nền nhà.',
+      'Tưới nước trực tiếp lên hộp động cơ quạt.',
+      'Bật quạt liên tục suốt cả ngày đêm dù không có ai ở nhà.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Lau chùi, vệ sinh quạt đúng cách (Hình 4, Bài 1) khi đã ngắt điện giúp quạt sạch sẽ và bền lâu.',
+  },
+
+  // === BÀI 2: SỬ DỤNG ĐÈN HỌC (9 CÂU) ===
+  {
+    id: 'cn3_hk1_18',
+    text: 'Đèn học có tác dụng chính là gì?',
+    options: [
+      'Tạo ra gió mát khi ngồi học.',
+      'Cung cấp ánh sáng hỗ trợ việc học tập, giúp bảo vệ mắt.',
+      'Thu tín hiệu truyền hình.',
+      'Bảo quản thức ăn.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Theo ghi nhớ Bài 2, đèn học cung cấp ánh sáng hỗ trợ việc học tập và giúp bảo vệ mắt.',
+  },
+  {
+    id: 'cn3_hk1_19',
+    text: 'Bộ phận nào của đèn học có tác dụng bảo vệ bóng đèn, tập trung ánh sáng và chống mỏi mắt?',
+    options: [
+      'Đế đèn.',
+      'Dây nguồn.',
+      'Chụp đèn.',
+      'Công tắc.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Chụp đèn có nhiệm vụ bảo vệ bóng đèn, hướng ánh sáng tập trung xuống bàn học và chống chói, mỏi mắt.',
+  },
+  {
+    id: 'cn3_hk1_20',
+    text: 'Bộ phận nào của đèn học có tác dụng giữ cho đèn đứng vững trên bàn?',
+    options: [
+      'Bóng đèn.',
+      'Chụp đèn.',
+      'Thân đèn.',
+      'Đế đèn.',
+    ],
+    correctAnswerIndex: 3,
+    explanation:
+      'Đế đèn nằm ở dưới cùng, có tác dụng giữ cho đèn học đứng vững trên mặt bàn.',
+  },
+  {
+    id: 'cn3_hk1_21',
+    text: 'Bộ phận nào của đèn học dùng để bật và tắt đèn?',
+    options: [
+      'Công tắc.',
+      'Chụp đèn.',
+      'Đế đèn.',
+      'Bóng đèn.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Công tắc đèn học (dạng nút nhấn, nút xoay hoặc nút cảm ứng) dùng để bật và tắt đèn.',
+  },
+  {
+    id: 'cn3_hk1_22',
+    text: 'Để điều chỉnh hướng chiếu sáng của đèn học, ta dùng bộ phận nào?',
+    options: [
+      'Dây nguồn.',
+      'Thân đèn.',
+      'Đế đèn.',
+      'Công tắc.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Thân đèn giúp nối đế đèn với chụp đèn và điều chỉnh độ cao, hướng chiếu sáng của đèn.',
+  },
+  {
+    id: 'cn3_hk1_23',
+    text: 'Ba kiểu công tắc đèn học phổ biến được giới thiệu trong SGK là:',
+    options: [
+      'Kiểu khóa kéo, kiểu dây rút, kiểu vòi nước.',
+      'Kiểu bàn đạp, kiểu tay quay, kiểu còi.',
+      'Kiểu nút nhấn, kiểu nút xoay, kiểu nút cảm ứng.',
+      'Kiểu phích cắm, kiểu ăng ten, kiểu loa.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Trang 11 SGK giới thiệu 3 kiểu công tắc đèn học phổ biến: kiểu nút nhấn, kiểu nút xoay và kiểu nút cảm ứng.',
+  },
+  {
+    id: 'cn3_hk1_24',
+    text: 'Thứ tự ĐÚNG của 4 bước sử dụng đèn học là:',
+    options: [
+      'Bật đèn → Đặt đèn → Tắt đèn → Điều chỉnh hướng chiếu sáng.',
+      'Điều chỉnh đèn → Tắt đèn → Bật đèn → Đặt đèn.',
+      'Tắt đèn → Đặt đèn → Bật đèn → Điều chỉnh đèn.',
+      'Đặt đèn ở vị trí phù hợp → Bật đèn → Điều chỉnh độ cao, độ sáng và hướng chiếu sáng → Tắt đèn khi không sử dụng.',
+    ],
+    correctAnswerIndex: 3,
+    explanation:
+      'Theo ghi nhớ Bài 2 (trang 12 SGK), 4 bước đúng là: (1) Đặt đèn ở vị trí phù hợp → (2) Bật đèn → (3) Điều chỉnh độ cao, độ sáng và hướng chiếu sáng → (4) Tắt đèn khi không sử dụng.',
+  },
+  {
+    id: 'cn3_hk1_25',
+    text: 'Tình huống nào sau đây là MẤT AN TOÀN khi sử dụng đèn học?',
+    options: [
+      'Đặt đèn học trên mặt bàn bị ướt nước.',
+      'Bật đèn bằng công tắc rồi mới điều chỉnh hướng sáng.',
+      'Tắt đèn khi học xong.',
+      'Báo người lớn khi đèn bị nhấp nháy.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Đặt đèn trên mặt bàn ướt, giật dây nguồn để tắt đèn, sờ vào bóng đèn đang sáng và chiếu đèn thẳng vào mắt đều là các tình huống mất an toàn (Hình 5, Bài 2).',
+  },
+  {
+    id: 'cn3_hk1_26',
+    text: 'Khi đang học mà thấy ánh sáng đèn học nhấp nháy hoặc không sáng rõ, em nên làm gì?',
+    options: [
+      'Tự tháo bóng đèn ra sửa bằng kéo.',
+      'Nói với người lớn trong gia đình để được kiểm tra đảm bảo an toàn.',
+      'Tiếp tục dùng như vậy thật sát mặt.',
+      'Đổ nước vào chụp đèn cho mát.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Theo trang 13 SGK, khi đèn nhấp nháy hoặc không sáng rõ, em cần nói với người lớn trong gia đình để đảm bảo an toàn.',
+  },
+
+  // === BÀI 3: SỬ DỤNG QUẠT ĐIỆN (9 CÂU) ===
+  {
+    id: 'cn3_hk1_27',
+    text: 'Tác dụng chính của quạt điện là gì?',
+    options: [
+      'Phát ra ánh sáng để học bài.',
+      'Thu các kênh phát thanh.',
+      'Tạo ra gió, giúp làm mát.',
+      'Nấu chín thức ăn.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Quạt điện tạo ra gió, giúp làm mát cơ thể và không khí trong phòng.',
+  },
+  {
+    id: 'cn3_hk1_28',
+    text: 'Bốn loại quạt điện thông dụng được giới thiệu trong Hình 2 (Bài 3) là:',
+    options: [
+      'Quạt giấy, quạt nan, quạt mo, quạt tay.',
+      'Quạt bếp, quạt tủ lạnh, quạt ti vi, quạt đèn.',
+      'Quạt nước, quạt đá, quạt cát, quạt lửa.',
+      'Quạt trần, quạt bàn, quạt treo tường, quạt hộp.',
+    ],
+    correctAnswerIndex: 3,
+    explanation:
+      'Hình 2 (trang 14 SGK) giới thiệu 4 loại quạt điện phổ biến: quạt trần, quạt bàn, quạt treo tường và quạt hộp.',
+  },
+  {
+    id: 'cn3_hk1_29',
+    text: 'Bộ phận nào của quạt điện có tác dụng bảo vệ cánh quạt và giữ an toàn cho người sử dụng?',
+    options: [
+      'Lồng quạt.',
+      'Cánh quạt.',
+      'Dây nguồn.',
+      'Tuốc năng.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Lồng quạt bao bên ngoài giúp bảo vệ cánh quạt và ngăn người dùng chạm vào khi cánh quạt đang quay.',
+  },
+  {
+    id: 'cn3_hk1_30',
+    text: 'Bộ phận nào trên quạt điện dùng để thay đổi hướng gió (cho quạt quay sang trái, phải)?',
+    options: [
+      'Đế quạt.',
+      'Tuốc năng.',
+      'Lồng quạt.',
+      'Dây nguồn.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Tuốc năng (nút trên hộp động cơ quạt) có tác dụng thay đổi hướng gió quay qua lại của quạt.',
+  },
+  {
+    id: 'cn3_hk1_31',
+    text: 'Bộ phận nào của quạt điện trực tiếp quay để tạo ra gió?',
+    options: [
+      'Thân quạt.',
+      'Đế quạt.',
+      'Cánh quạt.',
+      'Lồng quạt.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Cánh quạt quay nhờ động cơ để tạo ra gió làm mát.',
+  },
+  {
+    id: 'cn3_hk1_32',
+    text: 'Bộ phận nào chứa động cơ của quạt điện?',
+    options: [
+      'Các nút điều khiển.',
+      'Đế quạt.',
+      'Dây nguồn.',
+      'Hộp động cơ quạt.',
+    ],
+    correctAnswerIndex: 3,
+    explanation:
+      'Hộp động cơ nằm phía sau cánh quạt, có tác dụng chứa động cơ giúp quạt hoạt động.',
+  },
+  {
+    id: 'cn3_hk1_33',
+    text: 'Thứ tự ĐÚNG của 4 bước sử dụng quạt điện là:',
+    options: [
+      'Đặt quạt trên bề mặt bằng phẳng, chắc chắn → Bật quạt và chọn tốc độ → Điều chỉnh hướng gió → Tắt quạt khi không sử dụng.',
+      'Bật quạt → Đặt quạt trên mặt bằng phẳng → Tắt quạt → Điều chỉnh hướng gió.',
+      'Điều chỉnh hướng gió → Tắt quạt → Đặt quạt → Bật quạt.',
+      'Tắt quạt → Bật quạt → Điều chỉnh hướng gió → Đặt quạt.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Theo ghi nhớ Bài 3 (trang 17 SGK), 4 bước đúng là: B1 Đặt quạt trên bề mặt bằng phẳng, chắc chắn → B2 Bật quạt và chọn tốc độ → B3 Điều chỉnh hướng gió → B4 Tắt quạt khi không sử dụng.',
+  },
+  {
+    id: 'cn3_hk1_34',
+    text: 'Hành động nào sau đây gây MẤT AN TOÀN khi sử dụng quạt điện?',
+    options: [
+      'Đặt quạt trên sàn nhà bằng phẳng.',
+      'Cho ngón tay vào lồng quạt khi quạt đang hoạt động.',
+      'Bấm nút tắt quạt khi ra khỏi phòng.',
+      'Chọn tốc độ gió vừa phải.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Cho ngón tay vào lồng quạt đang quay, đặt quạt chênh vênh trên ghế, ngồi sát quạt hoặc giật dây nguồn để tắt quạt đều rất nguy hiểm.',
+  },
+  {
+    id: 'cn3_hk1_35',
+    text: 'Khi đang sử dụng mà thấy quạt điện phát ra tiếng kêu khác thường hoặc bị rung lắc, em cần làm gì?',
+    options: [
+      'Tăng tốc độ quạt lên mức mạnh nhất.',
+      'Đặt thêm sách lên trên lồng quạt.',
+      'Nhanh chóng tắt quạt và báo với người lớn để đảm bảo an toàn.',
+      'Dùng tay giữ chặt cánh quạt đang quay.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Theo trang 18 SGK, nếu quạt phát ra tiếng kêu lạ hoặc rung lắc, cần nhanh chóng tắt quạt và báo với người lớn.',
+  },
+
+  // === BÀI 4: SỬ DỤNG MÁY THU THANH (8 CÂU) ===
+  {
+    id: 'cn3_hk1_36',
+    text: 'Nội dung của các chương trình phát thanh trên máy thu thanh thường là:',
+    options: [
+      'Chỉ có duy nhất bản tin thời tiết.',
+      'Chỉ có hình ảnh và phim hoạt hình.',
+      'Chỉ dùng để gọi điện thoại.',
+      'Tin tức, thông tin giải trí và một số chương trình giáo dục.',
+    ],
+    correctAnswerIndex: 3,
+    explanation:
+      'Theo ghi nhớ Bài 4 (trang 19 SGK), nội dung chương trình phát thanh thường gồm tin tức, thông tin giải trí và một số chương trình giáo dục.',
+  },
+  {
+    id: 'cn3_hk1_37',
+    text: 'Nơi sản xuất các chương trình phát thanh và phát tín hiệu truyền thanh qua ăng ten là:',
+    options: [
+      'Đài phát thanh.',
+      'Máy thu thanh.',
+      'Đèn học.',
+      'Quạt điện.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Đài phát thanh sản xuất chương trình và phát tín hiệu truyền thanh qua ăng ten; máy thu thanh thu tín hiệu qua ăng ten rồi phát ra loa.',
+  },
+  {
+    id: 'cn3_hk1_38',
+    text: 'Đài Tiếng nói Việt Nam (VOV) được thành lập vào thời gian nào và đặt trụ sở ở đâu?',
+    options: [
+      'Tháng 9 năm 1970 tại TP. Hồ Chí Minh.',
+      'Tháng 9 năm 1945 tại Hà Nội.',
+      'Tháng 5 năm 1945 tại Đà Nẵng.',
+      'Tháng 1 năm 1986 tại Hải Phòng.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Theo mục Thông tin cho em (trang 20 SGK), Đài Tiếng nói Việt Nam (VOV) thành lập tháng 9/1945, trụ sở đặt tại Hà Nội.',
+  },
+  {
+    id: 'cn3_hk1_39',
+    text: 'Trên kênh VOV2 (Hình 3, Bài 4), chương trình phát thanh nào sau đây phù hợp với lứa tuổi thiếu nhi?',
+    options: [
+      'Quốc hội với cử tri.',
+      'Quân đội nhân dân.',
+      'Ca nhạc thiếu nhi, Thiếu nhi.',
+      'Quảng cáo buổi tối.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Trên kênh VOV2 có các chương trình phù hợp với học sinh như Ca nhạc thiếu nhi (12h35–13h00), Đọc truyện dài kì, Thiếu nhi (13h30–13h45).',
+  },
+  {
+    id: 'cn3_hk1_40',
+    text: 'Trong các bước sử dụng máy thu thanh, Bước 1 là công việc nào?',
+    options: [
+      'Chọn kênh phát thanh.',
+      'Điều chỉnh ăng ten.',
+      'Tắt nguồn máy.',
+      'Bật công tắc nguồn.',
+    ],
+    correctAnswerIndex: 3,
+    explanation:
+      'Theo trang 23 SGK, 4 bước sử dụng máy thu thanh: B1 Bật công tắc nguồn → B2 Điều chỉnh âm lượng → B3 Chọn kênh phát thanh → B4 Tắt nguồn khi không sử dụng.',
+  },
+  {
+    id: 'cn3_hk1_41',
+    text: 'Để điều chỉnh âm thanh to hoặc nhỏ trên máy thu thanh, em xoay núm nào?',
+    options: [
+      'Núm điều chỉnh âm lượng (Volume).',
+      'Núm dò kênh (TUNING).',
+      'Nút chọn AM/FM.',
+      'Công tắc nguồn (ON/OFF).',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Núm Volume dùng để điều chỉnh âm lượng to/nhỏ; núm TUNING dùng để dò kênh phát thanh.',
+  },
+  {
+    id: 'cn3_hk1_42',
+    text: 'Để nghe rõ chương trình khi dò kênh phát thanh (Bước 3), em thực hiện thế nào?',
+    options: [
+      'Tắt nguồn máy thu thanh.',
+      'Chọn AM hoặc FM rồi xoay núm dò kênh TUNING tới khi nghe rõ.',
+      'Giảm âm lượng về mức 0.',
+      'Tháo rời ăng ten ra khỏi máy.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Ở Bước 3, em chọn băng tần AM hoặc FM rồi xoay núm TUNING tới vị trí nghe rõ nội dung chương trình.',
+  },
+  {
+    id: 'cn3_hk1_43',
+    text: 'Khi âm thanh phát ra từ máy thu thanh bị ù, nghe không rõ, em nên làm gì?',
+    options: [
+      'Vặn âm lượng lên mức lớn nhất.',
+      'Đập mạnh vào thân máy thu thanh.',
+      'Lựa chọn lại vị trí đặt máy thu thanh hoặc điều chỉnh ăng ten.',
+      'Úp ngược máy thu thanh xuống bàn.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Theo trang 23 SGK, khi âm thanh bị ù hoặc không rõ cần chọn lại vị trí đặt máy hoặc điều chỉnh ăng ten để thu tín hiệu tốt hơn.',
+  },
+
+  // === BÀI 5: SỬ DỤNG MÁY THU HÌNH (8 CÂU) ===
+  {
+    id: 'cn3_hk1_44',
+    text: 'Máy thu hình (ti vi) thu tín hiệu từ đài truyền hình qua những hình thức nào?',
+    options: [
+      'Qua dây phơi quần áo.',
+      'Qua ống nước sinh hoạt.',
+      'Qua bóng đèn học.',
+      'Qua ăng ten hoặc truyền qua cáp truyền hình.',
+    ],
+    correctAnswerIndex: 3,
+    explanation:
+      'Theo ghi nhớ Bài 5 (trang 25 SGK), đài truyền hình phát tín hiệu qua ăng ten hoặc cáp truyền hình; ti vi thu tín hiệu và phát hình ảnh, âm thanh.',
+  },
+  {
+    id: 'cn3_hk1_45',
+    text: 'Buổi phát sóng thử nghiệm đầu tiên của Đài Truyền hình Việt Nam diễn ra vào ngày nào?',
+    options: [
+      'Ngày 7 tháng 9 năm 1970.',
+      'Ngày 2 tháng 9 năm 1945.',
+      'Ngày 1 tháng 1 năm 2000.',
+      'Ngày 20 tháng 11 năm 1982.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Theo trang 25 SGK, buổi phát sóng đầu tiên của Đài Truyền hình Việt Nam phát thử nghiệm ngày 7/9/1970 (khi đó gọi là Vô tuyến Truyền hình Việt Nam).',
+  },
+  {
+    id: 'cn3_hk1_46',
+    text: 'Trong Hình 3 (trang 26 SGK), chương trình “Học cùng con” và “Học thông qua chơi” phát trên kênh nào?',
+    options: [
+      'VTV1.',
+      'VTV7.',
+      'VTV3.',
+      'VTV6.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Theo lịch phát sóng ở Hình 3 (trang 26 SGK), VTV7 phát các chương trình giáo dục cho học sinh như Học cùng con, Baby on the way, Học thông qua chơi.',
+  },
+  {
+    id: 'cn3_hk1_47',
+    text: 'Trên điều khiển từ xa của ti vi (Hình 4, Bài 5), nút ON/OFF dùng để làm gì?',
+    options: [
+      'Tăng âm lượng ti vi.',
+      'Chuyển kênh theo số thứ tự.',
+      'Bật và tắt ti vi.',
+      'Tạm dừng chương trình.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Nút ON/OFF (màu đỏ trên đầu điều khiển) dùng để bật và tắt ti vi.',
+  },
+  {
+    id: 'cn3_hk1_48',
+    text: 'Hai cách điều chỉnh kênh trên điều khiển từ xa của ti vi được nêu trong SGK là:',
+    options: [
+      'Nhấn nút ON/OFF và tháo pin điều khiển.',
+      'Gõ lên màn hình ti vi và xoay ăng ten.',
+      'Dùng nút chỉnh âm lượng và nút nguồn.',
+      'Sử dụng các phím số hoặc sử dụng nút P.',
+    ],
+    correctAnswerIndex: 3,
+    explanation:
+      'Theo Hình 4 (trang 27 SGK), để điều chỉnh kênh ta dùng cách 1: các phím số (0–9) hoặc cách 2: nút P.',
+  },
+  {
+    id: 'cn3_hk1_49',
+    text: 'Thứ tự ĐÚNG của 4 bước sử dụng ti vi là:',
+    options: [
+      'Bật ti vi → Điều chỉnh âm lượng → Điều chỉnh kênh → Tắt ti vi khi không sử dụng.',
+      'Điều chỉnh kênh → Tắt ti vi → Bật ti vi → Điều chỉnh âm lượng.',
+      'Tắt ti vi → Điều chỉnh âm lượng → Điều chỉnh kênh → Bật ti vi.',
+      'Điều chỉnh âm lượng → Bật ti vi → Tắt ti vi → Điều chỉnh kênh.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Theo trang 27 SGK: B1 Bật ti vi → B2 Điều chỉnh âm lượng → B3 Điều chỉnh kênh → B4 Tắt ti vi khi không sử dụng.',
+  },
+  {
+    id: 'cn3_hk1_50',
+    text: 'Khi xem ti vi, tư thế và vị trí ngồi nào sau đây là ĐÚNG CÁCH và an toàn?',
+    options: [
+      'Ngồi thật sát màn hình ti vi để nhìn cho rõ.',
+      'Ngồi chính diện với màn hình và giữ khoảng cách an toàn theo khuyến cáo của nhà sản xuất.',
+      'Ngồi lệch hẳn sang một bên mép màn hình.',
+      'Xem ti vi quá khuya trong phòng tắt hết đèn.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Theo trang 28 SGK, cần ngồi chính diện với màn hình ti vi và giữ khoảng cách an toàn theo khuyến cáo của nhà sản xuất.',
+  },
+  {
+    id: 'cn3_hk1_51',
+    text: 'Trong Hình 5 (trang 27 SGK), bạn nhỏ xem ti vi lúc 00:25 đêm sẽ gây ra tác hại gì?',
+    options: [
+      'Giúp mắt tinh hơn và ngủ ngon hơn.',
+      'Giúp tiết kiệm điện năng cho gia đình.',
+      'Ảnh hưởng xấu đến giấc ngủ và sức khỏe.',
+      'Giúp ti vi hoạt động bền hơn.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Xem ti vi quá khuya và quá lâu gây hại cho mắt, thiếu ngủ và ảnh hưởng xấu đến sức khỏe.',
+  },
+
+  // === BÀI 6: AN TOÀN VỚI MÔI TRƯỜNG CÔNG NGHỆ TRONG GIA ĐÌNH (9 CÂU) ===
+  {
+    id: 'cn3_hk1_52',
+    text: 'Nhóm tình huống nào sau đây có nguy cơ gây BỎNG trong gia đình?',
+    options: [
+      'Chọc đồ vật vào ổ điện và chạm vào dây điện hở.',
+      'Xem ti vi quá gần và nghe đài quá to.',
+      'Đọc sách dưới ánh đèn học đủ sáng.',
+      'Để bàn là đang nóng gần người, với tay lấy phích nước nóng trên cao, để tay vào hơi xì nắp nồi hầm.',
+    ],
+    correctAnswerIndex: 3,
+    explanation:
+      'Theo trang 30 SGK, các tình huống dễ gây bỏng gồm: để lửa gần bình ga, với phích nước nóng trên cao, để bàn là nóng gần người, để tay vào hơi xì nắp nồi hầm.',
+  },
+  {
+    id: 'cn3_hk1_53',
+    text: 'Tình huống nào sau đây có nguy cơ gây ĐIỆN GIẬT?',
+    options: [
+      'Chọc đồ vật vào ổ điện hoặc chạm vào dây điện bị hở khi đang có điện.',
+      'Với tay lấy phích nước nóng để trên cao.',
+      'Để bàn là đang nóng ở gần người.',
+      'Để tay gần hơi nước nóng từ ấm siêu tốc.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Chọc đồ vật vào ổ điện và chạm vào dây điện bị hở khi đang có điện có thể gây điện giật rất nguy hiểm.',
+  },
+  {
+    id: 'cn3_hk1_54',
+    text: 'Biển báo tam giác màu vàng có hình tia sét màu đen ở giữa dùng để cảnh báo nguy hiểm gì?',
+    options: [
+      'Cảnh báo vật sắc nhọn.',
+      'Cảnh báo có điện.',
+      'Cảnh báo khí ga.',
+      'Cảnh báo nước sạch.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Theo trang 30 SGK, tam giác vàng có tia sét là nhãn “Cảnh báo có điện”.',
+  },
+  {
+    id: 'cn3_hk1_55',
+    text: 'Biển báo tam giác màu vàng có hình bình gas bên trong dùng để cảnh báo điều gì?',
+    options: [
+      'Cảnh báo có điện.',
+      'Cảnh báo vật sắc nhọn.',
+      'Cảnh báo khí ga.',
+      'Cảnh báo đường trơn.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Theo trang 30 SGK, nhãn có hình bình gas là “Cảnh báo khí ga”.',
+  },
+  {
+    id: 'cn3_hk1_56',
+    text: 'Việc cắm quá nhiều đồ dùng điện (lò vi sóng, máy nướng, ấm siêu tốc, máy xay) cùng một lúc vào chung một ổ cắm có thể gây ra nguy cơ gì?',
+    options: [
+      'Giúp đồ dùng chạy êm hơn.',
+      'Giúp tiết kiệm tiền điện.',
+      'Làm giảm nhiệt độ trong phòng.',
+      'Gây quá tải điện, chập cháy nguy hiểm.',
+    ],
+    correctAnswerIndex: 3,
+    explanation:
+      'Theo trang 32 SGK, không nên cắm nhiều đồ dùng điện cùng một lúc vào một ổ cắm để phòng tránh chập điện, cháy nổ.',
+  },
+  {
+    id: 'cn3_hk1_57',
+    text: 'Để vừa đảm bảo an toàn vừa tiết kiệm năng lượng, nên chỉnh mức nhiệt độ điều hòa trong khoảng nào?',
+    options: [
+      'Từ 26 °C đến 28 °C.',
+      'Từ 10 °C đến 15 °C.',
+      'Từ 16 °C đến 18 °C.',
+      'Từ 35 °C đến 40 °C.',
+    ],
+    correctAnswerIndex: 0,
+    explanation:
+      'Theo ghi nhớ Bài 6 (trang 32 SGK), nên chỉnh mức nhiệt độ điều hòa từ 26 °C đến 28 °C.',
+  },
+  {
+    id: 'cn3_hk1_58',
+    text: 'Hành động nào sau đây là ĐÚNG khi sử dụng sản phẩm công nghệ trong gia đình?',
+    options: [
+      'Trùm chăn dùng điện thoại trong phòng tối quá lâu.',
+      'Đóng tủ lạnh ngay sau khi lấy đồ và điều chỉnh âm thanh vừa đủ khi nghe đài.',
+      'Mở cửa tủ lạnh thật lâu khi đứng ăn kem.',
+      'Vặn âm lượng máy thu thanh lớn hết mức làm người bên cạnh đau tai.',
+    ],
+    correctAnswerIndex: 1,
+    explanation:
+      'Đóng tủ lạnh ngay sau khi lấy đồ giúp tiết kiệm điện; điều chỉnh âm thanh vừa đủ khi nghe đài giúp bảo vệ thính giác và không làm phiền người khác.',
+  },
+  {
+    id: 'cn3_hk1_59',
+    text: 'Khi xảy ra sự cố cháy nổ trong gia đình và có nhiều khói, em cần xử lí như thế nào?',
+    options: [
+      'Đứng thẳng chạy vào trong nhà cất đồ chơi.',
+      'Trốn thật sâu vào trong tủ quần áo.',
+      'Hô lớn báo cháy, dùng khăn che mũi miệng, bò thấp để thoát ra ngoài và gọi người lớn/114.',
+      'Đổ nước trực tiếp vào ổ điện đang bốc cháy.',
+    ],
+    correctAnswerIndex: 2,
+    explanation:
+      'Theo Hình 3 (trang 32 SGK), khi có cháy cần hô lớn báo cháy, che mũi miệng và bò thấp tránh khói để thoát ra ngoài, sau đó báo người lớn hoặc gọi cứu hỏa 114.',
+  },
+  {
+    id: 'cn3_hk1_60',
+    text: 'Trong Hình 3d (trang 32 SGK), hai số điện thoại khẩn cấp nào được nhắc tới khi xảy ra sự cố mất an toàn?',
+    options: [
+      '108 và 109.',
+      '116 và 117.',
+      '120 và 121.',
+      '114 (cứu hỏa) và 115 (cấp cứu y tế).',
+    ],
+    correctAnswerIndex: 3,
+    explanation:
+      'Hình 3d (trang 32 SGK) minh họa việc gọi số 114 (cứu hỏa) và 115 (cấp cứu y tế) khi có sự cố cháy nổ, nguy hiểm.',
+  },
+];
 export const grade3Essay: EssayQuestion[] = [];
